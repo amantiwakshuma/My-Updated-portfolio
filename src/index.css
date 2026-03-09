@@ -1,0 +1,116 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html{
+}
+
+
+
+
+body {
+
+  /* display: flex; */
+
+  align-items: center;
+  
+ 
+
+  background: #fff;
+  color: white;
+    font-family: poppins;
+      /* overflow-x:hidden; */
+        /* border: 1px solid red; */
+
+
+
+  
+}
+
+.app{
+  width: 100%;
+  min-height: 100vh;
+  border: 1px solid #333;
+}
+
+
+
+/* body .light{
+    background: hsl(0, 0%, 90%) ;
+
+} */
+
+/* @media(max-width:433px){
+  body{
+    display: flex;
+  }
+} */
+
+.logo {
+  
+  font-family: ui-sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color: rgba(42, 127, 255, 1);
+
+
+}
+
+.dark {
+ 
+  color: white;
+  background: #161513 ;
+  transition: 0.5s;
+}
+
+.light {
+
+ 
+  /*  */
+  color: #161513;
+  background: hsl(0, 0%, 90%) ;
+  transition: 0.5s;
+
+}
+
+.anchor-link.light {
+  color: #161513;
+  background: none;
+}
+
+.anchor-link.dark {
+  background: none;
+}
+
+
+.services-format.light {
+  border: 2px solid black;
+  
+}
+
+.services-format.dark {
+    border: 2px solid white;
+
+}
+
+.services-format p.light {
+  color: #333;
+  background: none;
+  
+}
+
+
+
+
+
+.services-format p.light:hover{
+  color: #fff;
+  
+}
+
+.services-format.light:hover {
+  border: 2px solid #0dec0dbe;
+  background-image: linear-gradient(45deg, #3f0028, #582300);
+  color: white;
+}

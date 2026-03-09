@@ -1,0 +1,401 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  padding: 40px 20px 60px;
+  box-sizing: border-box;
+}
+
+.hero img {
+  border-radius: 50%;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  margin-top: 20px;
+}
+
+.profile-image {
+  margin-top: 30px;
+  border-radius: 50%;
+  height: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero Title with HTML tags */
+.hero-title {
+  padding: 20px;
+  font-family: monospace;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-title span:first-child,
+.hero-title span:last-child {
+  color: #e13cf0;
+}
+
+.hello-world {
+  border-right: 0.2em solid #fff;
+  padding-right: 8px;
+  animation: cursor 0.8s step-end infinite;
+  white-space: nowrap;
+}
+
+.hello-world.light {
+  border-right: 0.2em solid #333;
+}
+
+/* Typing Animation Container */
+.typing {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: clamp(28px, 5vw, 50px);
+  font-weight: 600;
+  /* line-height: 1.2; */
+}
+
+.typing span{
+  color: white;
+}
+
+.typing ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  height: 1.5em;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.typing ol li {
+  animation: slide calc(2 * 3 * 2s) steps(2) infinite;
+  width: max-content;
+  text-align: center;
+}
+
+@keyframes slide {
+  100% {
+    transform: translateY(-200%);
+  }
+}
+
+.typing ol li span {
+  border-right: 0.4rem solid #fff;
+  display: inline-block;
+  font-weight: 800;
+  font-size: 52px;
+
+  /* font-size: clamp(28px, 5vw, 52px); */
+  white-space: nowrap;
+  animation: cursor 0.8s step-end infinite,
+             typing 3s steps(18) infinite alternate;
+  /* padding-right: 10px; */
+}
+
+.typing.light ol li span {
+  border-right: 0.4rem solid #333;
+}
+
+
+
+
+/* Gradient text for name */
+.typing span:first-of-type {
+  background: linear-gradient(270deg, #ff1867 10%, hsl(339, 100%, 30%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+
+/* Hero Paragraph */
+.hero p {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  font-size: clamp(16px, 3vw, 24px);
+  line-height: 1.6;
+  margin: 10px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.hero p span {
+  color: #e13cf0;
+  font-weight: 500;
+}
+
+/* Action Buttons */
+.hero-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 500;
+  margin: 30px 0 20px;
+  flex-wrap: wrap;
+}
+
+.hero-connect {
+  padding: 15px 30px;
+  border-radius: 50px;
+  background: linear-gradient(264deg, #ff0000 -5.09%, #480303be 106.28%);
+  color: white;
+  text-decoration: none;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.hero-connect:hover {
+  border: 2px solid white;
+  transform: scale(1.05);
+}
+
+/* Resume Button with Cool Effect */
+.hero-resume {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 12px 30px;
+  transition: 0.5s;
+  position: relative;
+  font-size: 17px;
+  background: #333;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.hero-resume:hover {
+  letter-spacing: 0.25em;
+  background: #ff1867;
+  color: #ff1867;
+  box-shadow: 0 0 45px #ff1867;
+}
+
+.hero-resume::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: #222222;
+  border-radius: 2px;
+}
+
+.hero-resume span {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-resume a {
+  color: #fff;
+  text-decoration: none;
+  background: none;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-resume i {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hero-resume i::before {
+  content: '';
+  position: absolute;
+  border: 2px solid #ff1867;
+  width: 7px;
+  height: 4px;
+  top: -3.5px;
+  left: 80%;
+  background: #222222;
+  transform: translateX(-50%);
+  transition: 0.5s;
+  z-index: 3;
+}
+
+.hero-resume:hover i::before {
+  width: 20px;
+  left: 20%;
+}
+
+.hero-resume i::after {
+  content: '';
+  position: absolute;
+  border: 2px solid #ff1867;
+  width: 7px;
+  height: 4px;
+  bottom: -3.5px;
+  left: 20%;
+  background: #222222;
+  transform: translateX(-50%);
+  transition: 0.5s;
+  z-index: 3;
+}
+
+.hero-resume:hover i::after {
+  width: 20px;
+  left: 80%;
+}
+
+/* Keyframes */
+@keyframes cursor {
+  50% { border-color: transparent; }
+}
+
+@keyframes typing {
+  0%, 10% { width: 0%; }
+  70%, 100% { width: 101%; }
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+  .hero {
+    padding: 30px 15px 50px;
+  }
+  
+  .hero img {
+    width: 180px;
+    height: 180px;
+    margin-top: 10px;
+  }
+  
+  .hero-title {
+    font-size: 20px;
+    padding: 15px;
+  }
+  
+  .typing {
+    font-size: 36px;
+  }
+  
+  .typing ol li span {
+    font-size: 36px;
+  }
+  
+  .hero p {
+    font-size: 18px;
+    line-height: 28px;
+    padding: 0 15px;
+  }
+  
+  .hero-action {
+    gap: 20px;
+  }
+  
+  .hero-connect {
+    padding: 12px 25px;
+    font-size: 18px;
+  }
+  
+  .hero-resume {
+    padding: 10px 25px;
+    font-size: 16px;
+    min-width: 140px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .hero {
+    padding: 20px 10px 40px;
+    gap: 20px;
+  }
+  
+  .hero img {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .hero-title {
+    font-size: 16px;
+    padding: 10px;
+  }
+  
+  .hello-world {
+    font-size: 16px;
+  }
+  
+  .typing {
+    font-size: 28px;
+  }
+  
+  .typing ol li span {
+    font-size: 24px;
+    border-right-width: 0.2rem;
+  }
+  
+  .hero p {
+    font-size: 16px;
+    line-height: 24px;
+    padding: 0 10px;
+  }
+  
+  .hero-action {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .hero-connect,
+  .hero-resume {
+    width: 100%;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+  
+  .hero-resume {
+    min-width: auto;
+  }
+}
+
+/* Small Mobile Responsive */
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  
+  .hello-world {
+    white-space: normal;
+    border-right: none;
+    animation: none;
+  }
+  
+  .typing {
+    font-size: 24px;
+  }
+  
+  .typing ol li span {
+    font-size: 20px;
+  }
+  
+  .hero p {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
