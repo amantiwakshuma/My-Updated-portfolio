@@ -1,166 +1,182 @@
-
-import React from "react";
+import React, { useState } from "react";
 import "./Contact.css";
-import mail_icon from "../../assets/mail_icon.svg";
-import location_icon from "../../assets/location_icon.svg";
-import call_icon from "../../assets/call_icon.svg";
-import contact from "../../assets/contact.svg";
-import contact_light from "../../assets/contact_light.svg";
+import { Mail, Phone, MapPin, Send, CheckCircle, Copy, ExternalLink } from "lucide-react";
 
-const Contact = ({ theme, setTheme }) => {
-  // RECEIVING CONTACT FORM
+const Contact = ({ theme }) => {
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText("amentiwakshuma@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
   const onSubmit = async (event) => {
     event.preventDefault();
+    setLoading(true);
     const formData = new FormData(event.target);
-
     formData.append("access_key", "3185eac4-3b8c-4154-b3f8-7a50e2f556c1");
 
     const object = Object.fromEntries(formData);
     const json = JSON.stringify(object);
 
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: json,
-    }).then((res) => res.json());
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: json,
+      }).then((res) => res.json());
 
-    if (res.success) {
-      alert(res.message);
+      if (res.success) {
+        setSubmitted(true);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
-  // FORM SUBMITTING FUNCTION
-  const GlitchForm = () => {
-    const fields = [
-      { id: "your-name", label: "YOUR_NAME", name: "name", type: "text" },
-      { id: "email", label: "EMAIL", name: "email", type: "email" },
-      { id: "message", label: "MESSAGE", name: "message", type: "textarea" },
-    ];
-
-    return (
-      <div className="form-fields">
-        {fields.map(({ id, label, name, type }) => (
-          <div key={id} className="glitch-input-wrapper">
-            <div className="input-container">
-              {type === "textarea" ? (
-                <textarea
-                  id={id}
-                  className="holo-input"
-                  placeholder=""
-                  name={name}
-                  required
-                  rows={4}
-                />
-              ) : (
-                <input
-                  type={type}
-                  id={id}
-                  className="holo-input"
-                  placeholder=""
-                  name={name}
-                  required
-                />
-              )}
-
-              <label
-                htmlFor={id}
-                className="input-label"
-                data-text={label}
-              >
-                {label}
-              </label>
-
-              <div className="input-border"></div>
-              <div className="input-scanline"></div>
-              <div className="input-glow"></div>
-
-              <div className="input-data-stream">
-                {[...Array(10)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="stream-bar"
-                    style={{ "--i": i }}
-                  ></div>
-                ))}
-              </div>
-
-              <div className="input-corners">
-                <div className="corner corner-tl"></div>
-                <div className="corner corner-tr"></div>
-                <div className="corner corner-bl"></div>
-                <div className="corner corner-br"></div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    );
-  };
-
   return (
-    <div id="contact" className="contact auto-show">
-      <div className="contact-title">
-        <img src={theme === 'dark' ? contact : contact_light} alt="contact" />
-        <h1>CONTACT ME</h1>
-      </div>
-
-      <div className="contact-section">
-        <div className="contact-left">
-          <h1>Let's connect</h1>
-
-          <p className={`${theme}`}>
-            Have an idea, a project, or just want to connect? I'm always open to
-            meaningful conversations, collaboration, and learning from
-            others—feel free to reach out and let's build something great
-            together.
-          </p>
-          
-          <div className={`contact-details ${theme}`}>
-            <div className="contact-detail">
-              <img src={mail_icon} alt="mail" />
-              <p>amentiwakshuma@gmail.com</p>
-            </div>
-            
-            <div className="contact-detail">
-              <img src={call_icon} alt="phone" />
-              <p>+251917401522</p>
-            </div>
-            
-            <div className="contact-detail">
-              <img src={location_icon} alt="location" />
-              <p>Addis Ababa, Ethiopia</p>
-            </div>
-          </div>
+    <section id="contact" className={`contact-section-wrap ${theme}`}>
+      <div className="contact-container">
+        {/* SECTION TITLE */}
+        <div className="section-title-wrap">
+          <span className="section-subtitle">GET IN TOUCH</span>
+          <h2 className="section-title">LET'S BUILD SOMETHING GREAT</h2>
+          <div className="section-line"></div>
         </div>
 
-        <form onSubmit={onSubmit} className="contact-right">
-          <GlitchForm />
+        <div className="contact-grid">
+          {/* LEFT CONTACT INFO CARD */}
+          <div className={`contact-info-card ${theme}`}>
+            <div className="status-indicator">
+              <span className="status-dot"></span>
+              <span>Available for Freelance & Full-time Roles</span>
+            </div>
 
-          <button type="submit" className={`contact-submit ${theme}`}>
-            <div className="svg-wrapper-1">
-              <div className="svg-wrapper">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
+            <h3 className={`info-heading ${theme}`}>Let's Connect & Collaborate</h3>
+
+            <p className={`info-desc ${theme}`}>
+              Have an innovative project, an engineering opportunity, or a software query?
+              Feel free to reach out directly. I respond within 24 hours.
+            </p>
+
+            <div className="contact-methods">
+              <div className={`contact-method-item ${theme}`}>
+                <div className="method-icon-wrap">
+                  <Mail size={22} />
+                </div>
+                <div className="method-text">
+                  <span className="method-label">Direct Email</span>
+                  <a href="mailto:amentiwakshuma@gmail.com" className={`method-value ${theme}`}>
+                    amentiwakshuma@gmail.com
+                  </a>
+                </div>
+                <button
+                  className={`copy-btn ${theme}`}
+                  onClick={copyEmail}
+                  title="Copy email address"
                 >
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path
-                    fill="currentColor"
-                    d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"
-                  ></path>
-                </svg>
+                  {copied ? <CheckCircle size={16} color="#00e676" /> : <Copy size={16} />}
+                </button>
+              </div>
+
+              <div className={`contact-method-item ${theme}`}>
+                <div className="method-icon-wrap">
+                  <Phone size={22} />
+                </div>
+                <div className="method-text">
+                  <span className="method-label">Phone & Telegram</span>
+                  <a href="tel:+251917401522" className={`method-value ${theme}`}>
+                    +251 917 401 522
+                  </a>
+                </div>
+              </div>
+
+              <div className={`contact-method-item ${theme}`}>
+                <div className="method-icon-wrap">
+                  <MapPin size={22} />
+                </div>
+                <div className="method-text">
+                  <span className="method-label">Current Location</span>
+                  <span className={`method-value ${theme}`}>Addis Ababa, Ethiopia</span>
+                </div>
               </div>
             </div>
-            <span>Submit</span>
-          </button>
-        </form>
+
+            <div className="quick-stats-badge">
+              <span>AAU Computer Engineering (5th Year)</span>
+            </div>
+          </div>
+
+          {/* RIGHT CONTACT FORM */}
+          <div className={`contact-form-card ${theme}`}>
+            {submitted ? (
+              <div className="form-success-state">
+                <CheckCircle size={64} className="success-icon" />
+                <h3>Message Sent Successfully!</h3>
+                <p>Thank you for reaching out. I've received your inquiry and will get back to you shortly.</p>
+                <button className="reset-form-btn" onClick={() => setSubmitted(false)}>
+                  Send Another Message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={onSubmit} className="contact-form">
+                <div className="form-group">
+                  <label className={`form-label ${theme}`}>YOUR NAME</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="e.g. Alex Alex"
+                    className={`form-input ${theme}`}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className={`form-label ${theme}`}>EMAIL ADDRESS</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="e.g. alex@example.com"
+                    className={`form-input ${theme}`}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className={`form-label ${theme}`}>YOUR MESSAGE</label>
+                  <textarea
+                    name="message"
+                    required
+                    rows={5}
+                    placeholder="Describe your project, question, or collaboration..."
+                    className={`form-input textarea ${theme}`}
+                  ></textarea>
+                </div>
+
+                <button type="submit" disabled={loading} className="submit-form-btn">
+                  {loading ? (
+                    <span>Sending Message...</span>
+                  ) : (
+                    <>
+                      <Send size={18} />
+                      <span>Send Message</span>
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

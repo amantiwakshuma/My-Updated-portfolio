@@ -1,6 +1,4 @@
 
-import project2_img from '../assets/project_2.svg'
-import project3_img from '../assets/project_3.svg'
 import project4_img from '../assets/myportfolio.png'
 import project5_img from '../assets/tictactoe.png'
 import project6_img from '../assets/image.png'

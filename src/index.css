@@ -36,16 +36,7 @@ body {
 
 
 
-/* body .light{
-    background: hsl(0, 0%, 90%) ;
 
-} */
-
-/* @media(max-width:433px){
-  body{
-    display: flex;
-  }
-} */
 
 .logo {
   
@@ -69,7 +60,7 @@ body {
  
   /*  */
   color: #161513;
-  background: hsl(0, 0%, 90%) ;
+  /* background: hsl(0, 0%, 90%) ; */
   transition: 0.5s;
 
 }

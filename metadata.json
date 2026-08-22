@@ -1,0 +1,6 @@
+{
+  "name": "Amanti Wakshuma Portfolio",
+  "description": "Personal portfolio website of Amanti Wakshuma showcasing skills, projects, gallery, and contact details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
