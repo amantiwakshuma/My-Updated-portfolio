@@ -3,35 +3,27 @@
   padding: 0;
   box-sizing: border-box;
 }
-html{
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
-
-
-
 
 body {
-
-  /* display: flex; */
-
-  align-items: center;
-  
- 
-
   background: #fff;
   color: white;
-    font-family: poppins;
-      /* overflow-x:hidden; */
-        /* border: 1px solid red; */
-
-
-
-  
+  font-family: "Space Grotesk", sans-serif;
 }
 
-.app{
+#root,
+.app {
   width: 100%;
+  min-width: 0;
+}
+
+.app {
   min-height: 100vh;
   border: 1px solid #333;
+  overflow-x: clip;
 }
 
 
@@ -39,30 +31,21 @@ body {
 
 
 .logo {
-  
   font-family: ui-sans-serif;
   font-weight: 400;
   font-style: normal;
   color: rgba(42, 127, 255, 1);
-
-
 }
 
 .dark {
- 
   color: white;
-  background: #161513 ;
+  background: #161513;
   transition: 0.5s;
 }
 
 .light {
-
- 
-  /*  */
   color: #161513;
-  /* background: hsl(0, 0%, 90%) ; */
   transition: 0.5s;
-
 }
 
 .anchor-link.light {
@@ -77,31 +60,64 @@ body {
 
 .services-format.light {
   border: 2px solid black;
-  
 }
 
 .services-format.dark {
-    border: 2px solid white;
-
+  border: 2px solid white;
 }
 
 .services-format p.light {
   color: #333;
   background: none;
-  
 }
 
-
-
-
-
-.services-format p.light:hover{
+.services-format p.light:hover {
   color: #fff;
-  
 }
 
 .services-format.light:hover {
   border: 2px solid #0dec0dbe;
   background-image: linear-gradient(45deg, #3f0028, #582300);
   color: white;
+}
+
+@media (max-width: 768px) {
+  .section-title-wrap {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title-wrap {
+    margin-bottom: 32px;
+  }
+
+  .section-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#F9A8D4"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <circle cx="64" cy="64" r="64"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#background)" d="M0 0h128v128H0z"/>
+    <path fill="#8B5E76" d="M18 132c2-29 20-43 46-43s44 14 46 43H18Z"/>
+    <path fill="#8B5E76" d="M50 82h28v22H50z"/>
+    <path fill="#9A654B" d="M39 54c0-22 11-35 25-35s25 13 25 35-11 34-25 34S39 76 39 54Z"/>
+    <path fill="#30202C" d="M37 53c-4-25 8-40 28-40 20 0 31 16 26 41l-7-13c-10 2-23-4-31-12-2 10-7 18-16 24Z"/>
+    <path fill="#30202C" d="M42 67c4 11 12 17 22 17s18-6 22-17v17c-4 12-12 18-22 18S46 96 42 84V67Z"/>
+    <path stroke="#4A302D" stroke-linecap="round" stroke-width="2.5" d="M49 55h7m16 0h7"/>
+    <path stroke="#77433F" stroke-linecap="round" stroke-width="2" d="M58 71c4 3 8 3 12 0"/>
+  </g>
+</svg>

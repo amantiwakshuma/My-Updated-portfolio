@@ -1,68 +1,107 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import "./Hero.css";
 import AnchorLink from "react-anchor-link-smooth-scroll";
-import { ChevronLeft, ChevronRight, FileText, Send, Code, Cpu, Award } from "lucide-react";
+import { FileText, Send, Play, Terminal } from "lucide-react";
 import resume from "../../assets/resume_updated.pdf";
 
-import heroTechLabImg from "../../assets/images/ce_hero_tech_lab_1785253905988.jpg";
-import hardwareSiliconImg from "../../assets/images/ce_hardware_silicon_1785253920231.jpg";
-import softwareWorkspaceImg from "../../assets/images/ce_software_workspace_1785253934842.jpg";
-import ceHardwareImg from "../../assets/images/ce_hardware_circuit_1785251908285.jpg";
-import ceSoftwareImg from "../../assets/images/software_code_arch_1785251922711.jpg";
-
-const slideImages = [
-  {
-    url: heroTechLabImg,
-    caption: "High-Tech Computer Engineering Workstation",
-    tag: "Hardware & Labs"
-  },
-  {
-    url: softwareWorkspaceImg,
-    caption: "Modern Software Engineering & Full-Stack Development",
-    tag: "Software Engineering"
-  },
-  {
-    url: hardwareSiliconImg,
-    caption: "Microprocessor Architecture & Embedded Hardware",
-    tag: "Computer Engineering"
-  },
-  {
-    url: ceSoftwareImg,
-    caption: "React, Web & System Architecture",
-    tag: "Frontend & Web"
-  },
-  {
-    url: ceHardwareImg,
-    caption: "IoT Electronics & Embedded Circuit Design",
-    tag: "Embedded Systems"
-  }
-];
-
 const titles = [
-  "Full Stack Developer",
+  "Full-Stack Developer",
   "Computer Engineer",
-  "AI/ML Enthusiast",
+  "AI / ML Enthusiast",
 ];
+
+// Tokenized code lines so syntax colors stay intact during typing
+const codeLines = [
+  [
+    { text: "// amanti.config.js", type: "comment" },
+  ],
+  [
+    { text: "const ", type: "keyword" },
+    { text: "engineer", type: "var" },
+    { text: " = {", type: "punct" },
+  ],
+  [
+    { text: "  name", type: "prop" },
+    { text: ": ", type: "punct" },
+    { text: '"Amanti Wakshuma"', type: "string" },
+    { text: ",", type: "punct" },
+  ],
+  [
+    { text: "  stack", type: "prop" },
+    { text: ": [", type: "punct" },
+    { text: '"React"', type: "string" },
+    { text: ", ", type: "punct" },
+    { text: '"Node.js"', type: "string" },
+    { text: ", ", type: "punct" },
+    { text: '"AI/ML"', type: "string" },
+    { text: "],", type: "punct" },
+  ],
+  [
+    { text: "  build", type: "fn" },
+    { text: ": () => ", type: "punct" },
+    { text: '"Fast, scalable apps"', type: "string" },
+  ],
+  [
+    { text: "};", type: "punct" },
+  ],
+  [
+    { text: "", type: "plain" },
+  ],
+  [
+    { text: "console", type: "var" },
+    { text: ".", type: "punct" },
+    { text: "log", type: "fn" },
+    { text: "(engineer.", type: "punct" },
+    { text: "build", type: "fn" },
+    { text: "());", type: "punct" },
+  ],
+];
+
+const outputLines = [
+  { prefix: "$", text: " node amanti.config.js", type: "cmd" },
+  { prefix: "✓", text: " Stack loaded: React · Node.js · AI/ML", type: "success" },
+  { prefix: "›", text: ' Output: "Fast, scalable apps"', type: "result" },
+  { prefix: "★", text: " Status: Ready to collaborate", type: "accent" },
+];
+
+// Deterministic starfield positions for smooth rendering without hydration/re-render jitter
+const starsData = Array.from({ length: 56 }, (_, i) => {
+  const seed1 = ((i * 37 + 13) % 97) / 97;
+  const seed2 = ((i * 53 + 29) % 89) / 89;
+  const seed3 = ((i * 19 + 7) % 41) / 41;
+  const tones = ["white", "pink", "cyan", "violet"];
+  return {
+    id: i,
+    top: `${(seed1 * 92 + 3).toFixed(2)}%`,
+    left: `${(seed2 * 96 + 2).toFixed(2)}%`,
+    size: i % 7 === 0 ? 3.2 : i % 3 === 0 ? 2.4 : 1.6,
+    duration: `${(2.4 + seed3 * 3.2).toFixed(2)}s`,
+    delay: `${(seed1 * 3.5).toFixed(2)}s`,
+    tone: tones[i % tones.length],
+  };
+});
 
 const Hero = ({ theme }) => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  // Typewriter state
+  // Left role typewriter state
   const [titleIndex, setTitleIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Background Slider Effect
-  useEffect(() => {
-    if (isPaused) return;
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slideImages.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [isPaused]);
+  // Terminal code + output animation state
+  const totalCodeChars = useMemo(
+    () =>
+      codeLines.reduce(
+        (sum, line) => sum + line.reduce((lSum, tok) => lSum + tok.text.length, 0) + 1,
+        0
+      ),
+    []
+  );
 
-  // Typewriter Effect
+  const [typedChars, setTypedChars] = useState(0);
+  const [visibleOutputs, setVisibleOutputs] = useState(0);
+  const [runCycle, setRunCycle] = useState(0);
+
+  // Role typewriter effect
   useEffect(() => {
     if (subIndex === titles[titleIndex].length + 1 && !isDeleting) {
       const timeout = setTimeout(() => setIsDeleting(true), 1800);
@@ -70,132 +109,230 @@ const Hero = ({ theme }) => {
     }
 
     if (subIndex === 0 && isDeleting) {
-      setIsDeleting(false);
-      setTitleIndex((prev) => (prev + 1) % titles.length);
-      return;
+      const timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setTitleIndex((prev) => (prev + 1) % titles.length);
+      }, 200);
+      return () => clearTimeout(timeout);
     }
 
     const timeout = setTimeout(
       () => {
         setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
       },
-      isDeleting ? 40 : 90
+      isDeleting ? 40 : 85
     );
 
     return () => clearTimeout(timeout);
   }, [subIndex, titleIndex, isDeleting]);
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slideImages.length);
+  // Terminal typing & output sequence
+  useEffect(() => {
+    if (typedChars < totalCodeChars) {
+      const timeout = setTimeout(() => {
+        setTypedChars((prev) => prev + 1);
+      }, 28);
+      return () => clearTimeout(timeout);
+    }
+
+    if (visibleOutputs < outputLines.length) {
+      const delay = visibleOutputs === 0 ? 280 : 420;
+      const timeout = setTimeout(() => {
+        setVisibleOutputs((prev) => prev + 1);
+      }, delay);
+      return () => clearTimeout(timeout);
+    }
+
+    // Hold complete state, then replay
+    const resetTimeout = setTimeout(() => {
+      setTypedChars(0);
+      setVisibleOutputs(0);
+      setRunCycle((prev) => prev + 1);
+    }, 5200);
+
+    return () => clearTimeout(resetTimeout);
+  }, [typedChars, visibleOutputs, totalCodeChars, runCycle]);
+
+  const handleReplay = () => {
+    setTypedChars(0);
+    setVisibleOutputs(0);
+    setRunCycle((prev) => prev + 1);
   };
 
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slideImages.length) % slideImages.length);
-  };
+  // Slice tokenized code up to current typedChars
+  const renderedLines = useMemo(() => {
+    let remaining = typedChars;
+    const lines = [];
+    let lastStartedIdx = 0;
+
+    for (let i = 0; i < codeLines.length; i++) {
+      const tokens = codeLines[i];
+      if (remaining <= 0) {
+        lines.push({ tokens: [], showCursor: false });
+        continue;
+      }
+
+      lastStartedIdx = i;
+      const slicedTokens = [];
+
+      for (const tok of tokens) {
+        if (remaining <= 0) break;
+        const take = Math.min(tok.text.length, remaining);
+        if (take > 0) {
+          slicedTokens.push({ text: tok.text.slice(0, take), type: tok.type });
+          remaining -= take;
+        }
+      }
+
+      // Consume the virtual newline char between lines
+      if (remaining > 0) {
+        remaining -= 1;
+      }
+
+      lines.push({ tokens: slicedTokens, showCursor: false });
+    }
+
+    if (typedChars < totalCodeChars && lines[lastStartedIdx]) {
+      lines[lastStartedIdx] = { ...lines[lastStartedIdx], showCursor: true };
+    }
+
+    return lines;
+  }, [typedChars, totalCodeChars]);
 
   return (
-    <section
-      id="home"
-      className={`hero-section ${theme}`}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
-      {/* SLIDING IMAGE BACKGROUND CAROUSEL */}
-      <div className="hero-slider-bg">
-        {slideImages.map((slide, index) => (
-          <div
-            key={index}
-            className={`hero-slide ${index === currentSlide ? "active" : ""}`}
-            style={{ backgroundImage: `url(${slide.url})` }}
-          >
-            <div className={`slide-overlay ${theme}`}></div>
-          </div>
-        ))}
-      </div>
-
-      {/* SLIDER CONTROLS & CAPTION */}
-      <div className="slider-controls">
-        <button className="slide-arrow prev-arrow" onClick={prevSlide} aria-label="Previous Slide">
-          <ChevronLeft size={20} />
-        </button>
-        <div className="slide-badge-info">
-          <span className="slide-tag">{slideImages[currentSlide].tag}</span>
-          <span className="slide-caption">{slideImages[currentSlide].caption}</span>
-        </div>
-        <button className="slide-arrow next-arrow" onClick={nextSlide} aria-label="Next Slide">
-          <ChevronRight size={20} />
-        </button>
-      </div>
-
-      {/* SLIDE INDICATORS */}
-      <div className="slide-indicators">
-        {slideImages.map((_, idx) => (
+    <section id="home" className={`hero-section ${theme}`}>
+      {/* GLOWING STARFIELD SKY */}
+      <div className="hero-sky" aria-hidden="true">
+        <div className="hero-nebula hero-nebula-1" />
+        <div className="hero-nebula hero-nebula-2" />
+        {starsData.map((star) => (
           <span
-            key={idx}
-            className={`indicator-dot ${idx === currentSlide ? "active" : ""}`}
-            onClick={() => setCurrentSlide(idx)}
-          ></span>
+            key={star.id}
+            className={`hero-star star-${star.tone}`}
+            style={{
+              top: star.top,
+              left: star.left,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              animationDuration: star.duration,
+              animationDelay: star.delay,
+            }}
+          />
         ))}
+        <span className="shooting-star shooting-star-1" />
+        <span className="shooting-star shooting-star-2" />
       </div>
 
-      {/* HERO CONTENT */}
-      <div className="hero-content">
-        <div className="hero-badge">
-          <span>Computer Engineering & Emerging Technologies</span>
-        </div>
+      <div className="hero-container">
+        {/* LEFT COLUMN: INTRO & BUTTONS */}
+        <div className="hero-left">
+          <div className="hero-status">
+            <span className="hero-status-dot" />
+            <span>Available for Opportunities</span>
+          </div>
 
-        {/* Hero Code Title */}
-        <div className="hero-title">
-          <span className="code-tag">&lt;engineer&gt;</span>
-          <span className={`hello-world ${theme}`}>Hello World</span>
-          <span className="code-tag">&lt;/engineer&gt;</span>
-        </div>
+          <h1 className="hero-heading">
+            Hi, I&apos;m <span className="hero-name">Amanti Wakshuma</span>
+          </h1>
 
-        {/* Dynamic Typewriter Headline */}
-        <div className="hero-headline-wrap">
-          <h1 className={`greeting-name ${theme}`}>Hello, I'm Amanti Wakshuma</h1>
-          <div className="typewriter-container">
-            <span className="typewriter-static">I am a </span>
-            <span className="typewriter-text">
+          <div className="hero-role" aria-live="polite">
+            <span className="hero-role-text">
               {titles[titleIndex].substring(0, subIndex)}
             </span>
-            <span className="typewriter-cursor">|</span>
+            <span className="hero-cursor">|</span>
+          </div>
+
+          <p className="hero-summary">
+            Computer Engineer building responsive web apps and intelligent
+            software, and ready to work on Machine Learning projects.
+          </p>
+
+          <div className="hero-actions">
+            <AnchorLink href="#contact" offset={60} className="hero-btn-primary">
+              <Send size={17} />
+              <span>Connect With Me</span>
+            </AnchorLink>
+
+            <a href={resume} download className="hero-btn-secondary">
+              <FileText size={17} />
+              <span>Download Resume</span>
+            </a>
           </div>
         </div>
 
-        {/* Bio Paragraph */}
-        {/* <p className={`hero-bio ${theme}`}>
-          Driven by <span>curiosity</span> and a passion for engineering, I transform complex ideas into
-          elegant, high-performance <span>web, mobile & hardware software</span>. 4th-year Computer Engineering student at Addis Ababa University.
-        </p> */}
+        {/* RIGHT COLUMN: CODING TERMINAL CARD */}
+        <div className="hero-right">
+          <div className="terminal-card">
+            <div className="terminal-header">
+              <div className="terminal-dots" aria-hidden="true">
+                <span className="t-dot t-red" />
+                <span className="t-dot t-yellow" />
+                <span className="t-dot t-green" />
+              </div>
 
-        {/* Highlight Pills */}
-        <div className="hero-highlights">
-          <div className="highlight-pill">
-            <Cpu size={16} />
-            <span>Computer Engineer @ AAU</span>
-          </div>
-          <div className="highlight-pill">
-            <Code size={16} />
-            <span>React & Full-Stack Specialist</span>
-          </div>
-          <div className="highlight-pill">
-            <Award size={16} />
-            <span>7+ Projects Delivered</span>
-          </div>
-        </div>
+              <div className="terminal-title">
+                <Terminal size={13} />
+                <span>amanti.config.js</span>
+              </div>
 
-        {/* Action Buttons */}
-        <div className="hero-action">
-          <AnchorLink href="#contact" className="hero-connect">
-            <Send size={18} />
-            <span>Connect With Me</span>
-          </AnchorLink>
+              <button
+                type="button"
+                className="terminal-run-btn"
+                onClick={handleReplay}
+                title="Replay code execution"
+                aria-label="Replay code execution"
+              >
+                <Play size={12} />
+                <span>Run</span>
+              </button>
+            </div>
 
-          <a href={resume} download className={`hero-resume-btn ${theme}`}>
-            <FileText size={18} />
-            <span>Download Resume</span>
-          </a>
+            <div className="terminal-body">
+              <div className="terminal-code" aria-label="Animated code snippet">
+                {codeLines.map((_, lineIdx) => {
+                  const line = renderedLines[lineIdx];
+                  return (
+                    <div key={lineIdx} className="code-line">
+                      <span className="line-num">{lineIdx + 1}</span>
+                      <span className="line-content">
+                        {line.tokens.map((tok, tIdx) => (
+                          <span key={tIdx} className={`tok-${tok.type}`}>
+                            {tok.text}
+                          </span>
+                        ))}
+                        {line.showCursor && <span className="code-cursor" />}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="terminal-divider">
+                <span>TERMINAL OUTPUT</span>
+              </div>
+
+              <div className="terminal-output" aria-live="polite">
+                {outputLines.map((out, idx) => (
+                  <div
+                    key={idx}
+                    className={`output-line ${out.type} ${
+                      idx < visibleOutputs ? "visible" : ""
+                    }`}
+                  >
+                    <span className="output-prefix">{out.prefix}</span>
+                    <span>{out.text}</span>
+                  </div>
+                ))}
+                {typedChars >= totalCodeChars &&
+                  visibleOutputs >= outputLines.length && (
+                    <div className="output-line prompt visible">
+                      <span className="output-prefix">$</span>
+                      <span className="code-cursor" />
+                    </div>
+                  )}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -31,7 +31,7 @@ const statsData = [
     id: 4,
     number: "5th Year",
     label: "COMPUTER ENGINEERING @ AAU",
-    description: "Electrical and Computer Engineering Department Student",
+    description: "Electrical and Computer Engineering at Addis Ababa University",
     icon: GraduationCap,
     color: "#ff9100"
   },

@@ -11,7 +11,7 @@
 
 .certs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 28px;
   margin-top: 20px;
 }
@@ -217,5 +217,14 @@
 @media (max-width: 600px) {
   .certs-grid {
     grid-template-columns: 1fr;
+  }
+
+  .certifications-section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .cert-card {
+    padding: 22px;
   }
 }

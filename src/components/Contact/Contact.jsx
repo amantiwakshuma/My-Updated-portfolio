@@ -111,7 +111,7 @@ const Contact = ({ theme }) => {
             </div>
 
             <div className="quick-stats-badge">
-              <span>AAU Computer Engineering (5th Year)</span>
+              <span>Computer Engineer</span>
             </div>
           </div>
 

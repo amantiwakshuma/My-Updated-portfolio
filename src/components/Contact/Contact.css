@@ -142,6 +142,7 @@
   flex-direction: column;
   gap: 2px;
   flex: 1;
+  min-width: 0;
 }
 
 .method-text a {
@@ -163,6 +164,7 @@
   text-decoration: none;
   transition: color 0.2s;
   background: none;
+  overflow-wrap: anywhere;
 }
 
 .method-value.light {
@@ -357,7 +359,34 @@
   .contact-grid {
     grid-template-columns: 1fr;
   }
-  .contact-info-card, .contact-form-card {
+
+  .contact-info-card,
+  .contact-form-card {
     padding: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section-wrap {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 22px 16px;
+  }
+
+  .info-heading {
+    font-size: 1.65rem;
+  }
+
+  .contact-method-item {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .method-value {
+    font-size: 0.9rem;
   }
 }

@@ -4,7 +4,7 @@
 import React from "react";
 import "./About.css";
 import profile_img from "../../assets/ofiikoo.png";
-import { GraduationCap, Code2, MapPin, Mail, ExternalLink, CheckCircle2 } from "lucide-react";
+import { MapPin, Mail, ExternalLink } from "lucide-react";
 
 const GithubIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -33,72 +33,24 @@ const About = ({ theme }) => {
         </div>
 
         <div className="about-grid">
-          {/* LEFT: ATTRACTIVE PICTURE CONTAINER */}
           <div className="about-image-wrapper">
-            <div className="photo-frame-container">
-              {/* Rotating Gradient Aura */}
-              <div className="photo-aura"></div>
-              
-              {/* Cyber Frame Box */}
-              <div className="photo-card">
-                <img src={profile_img} alt="Amanti Wakshuma" className="profile-img" />
-                <div className="photo-overlay"></div>
-
-                {/* Floating Badges */}
-                <div className="badge-float badge-top-right">
-                  <GraduationCap size={16} />
-                  <span>5th Year ECE @ AAU</span>
-                </div>
-
-                <div className="badge-float badge-bottom-left">
-                  <Code2 size={16} />
-                  <span>React & Web Specialist</span>
-                </div>
-
-                {/* Tech Tag Pills inside image frame */}
-                <div className="frame-bottom-bar">
-                  <span className="frame-status-dot"></span>
-                  <span className="frame-status-text">Available for Opportunities</span>
-                </div>
-              </div>
+            <div className="photo-card">
+              <img src={profile_img} alt="Amanti Wakshuma" className="profile-img" />
             </div>
           </div>
 
-          {/* RIGHT: BIO CONTENT */}
           <div className="about-bio-container">
             <h3 className={`bio-heading ${theme}`}>
-              Computer Engineer & Junior Full Stack Developer
+              Computer Engineer & Full-Stack Developer
             </h3>
 
             <p className={`bio-p ${theme}`}>
-              I'm <strong>Amanti Wakshuma</strong>, a passionate 5th-year Electrical and Computer Engineering student (Computer Stream) at <strong>Addis Ababa University</strong>. I specialize in building highly interactive, responsive, and performance-oriented full stack web applications.
+              I&apos;m <strong>Amanti Wakshuma</strong>, a Computer Engineer
+              from <strong>Addis Ababa University</strong>. I build responsive
+              full-stack applications with React, Node.js, and modern databases,
+              and can also work on Machine Learning projects.
             </p>
 
-            <p className={`bio-p ${theme}`}>
-              With strong foundations in computer architecture, software engineering principles, and modern website development frameworks like <strong>React.js</strong> , <strong>Node.js</strong> and <strong>Database Systems</strong>, I bridge technical depth with seamless user experience craftsmanship.
-            </p>
-
-            {/* QUICK HIGHLIGHT CHECKLIST */}
-            <div className="bio-highlights-list">
-              <div className="bio-check-item">
-                <CheckCircle2 size={18} className="check-icon" />
-                <span>Modern React.js & JavaScript (ES6+)</span>
-              </div>
-              <div className="bio-check-item">
-                <CheckCircle2 size={18} className="check-icon" />
-                <span>Responsive & Adaptive Web Design</span>
-              </div>
-              <div className="bio-check-item">
-                <CheckCircle2 size={18} className="check-icon" />
-                <span>Node.js, Express & Database Integration</span>
-              </div>
-              <div className="bio-check-item">
-                <CheckCircle2 size={18} className="check-icon" />
-                <span>Computer Systems & Embedded Systems Tech</span>
-              </div>
-            </div>
-
-            {/* PERSONAL INFO DETAILS */}
             <div className="info-cards-row">
               <div className="info-mini-card">
                 <MapPin size={18} className="info-icon" />
@@ -117,7 +69,6 @@ const About = ({ theme }) => {
               </div>
             </div>
 
-            {/* SOCIAL CONNECT BUTTONS */}
             <div className="about-socials">
               <a
                 href="https://github.com/amantiwakshuma"

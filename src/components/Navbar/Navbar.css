@@ -61,7 +61,6 @@
 }
 
 .logo-text {
-  font-family: 'DM Mono', monospace, sans-serif;
   font-size: 1.45rem;
   font-weight: 700;
   background: linear-gradient(135deg, #ff1867 0%, #ff5252 50%, #e13cf0 100%);
